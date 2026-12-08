@@ -1,12 +1,15 @@
-# Phản tư (reflection) Day 22
+# Phản tư Day 22
 
-| Câu hỏi | Trả lời |
-|---|---|
-| 1 · Với p̂ = 0,95 và G = 8, xác suất một nhóm là zero-std bằng bao nhiêu, và gradient của nhóm đó bằng bao nhiêu khi beta = 0 (không có KL penalty)? So với `frac_reward_zero_std` khi có log từ run GPU. | _(điền)_ |
-| 2 · Điểm tăng chủ yếu nhờ đúng format hay nhờ tính đúng hơn? Tính accuracy chỉ trên các completion đạt format C1, tức P(đúng | đạt C1), và trích kết quả nếu có run GPU. | _(điền)_ |
-| 3 · Vì sao xếp hạng checkpoint theo pass@1 và theo pass@4 có thể khác nhau? Liên hệ entropy và bảng checkpoint khi có run GPU. | _(điền)_ |
-| 4 · CI 95% DAPO − GRPO chứa 0 hay không khi có run? Xấp xỉ sai số chuẩn (standard error) với 200 bài và nêu giả định để ước lượng cỡ mẫu cho 3 điểm phần trăm. | _(điền)_ |
-| 5 · Dữ liệu, loss, clip, mask và reward cùng đổi. Có thể kết luận đến đâu và phép đối chứng kế tiếp trên dev là gì? | _(điền)_ |
-| 6 · Nếu dùng verifier yếu để chấm reward khi train, metric nào báo động? Vì sao reward train tăng chưa đủ để kết luận? | _(điền)_ |
-| 7 · Với tác vụ thực tế nào nên chọn RLVR, SFT hoặc DPO? Nêu tín hiệu có thể thu, theo slide 92 bài giảng Day 22. | _(điền)_ |
-| Khai báo AI · Công cụ, phần việc đã dùng, cách kiểm lại hoặc ghi không dùng | _(điền)_ |
+1. Với p=0,95 và G=8, xác suất zero-std là 0,95⁸ + 0,05⁸ ≈ 0,6634204. Mọi reward bằng nhau nên advantage bằng 0 và gradient phần policy bằng 0 khi beta=0. Log GPU để so sánh: **CHƯA ĐO**.
+
+2. Chưa thể xác định điểm tăng do format hay correctness vì **CHƯA ĐO** GPU. Tính P(đúng | đạt C1) bằng số completion đúng chia số completion đạt C1, ghi rõ mẫu số.
+
+3. pass@1 đo xác suất thành công một mẫu, còn pass@4 đo khả năng có ít nhất một mẫu thành công trong bốn mẫu. Phân phối xác suất đúng theo bài và entropy khi sampling có thể làm hai bảng xếp hạng khác nhau; bảng GPU **CHƯA ĐO**.
+
+4. CI DAPO − GRPO **CHƯA ĐO**. Với delta độc lập theo bài và độ lệch chuẩn mẫu s, sai số chuẩn xấp xỉ s/√200; để biên CI 95% khoảng 0,03 cần n ≈ (1,96s/0,03)². Đây là xấp xỉ và giả định các bài độc lập; phân tầng, phương sai và tương quan phải được ước lượng từ dữ liệu.
+
+5. Thay đổi đồng thời dữ liệu, loss, clip, mask và reward chỉ cho phép so sánh hai gói cấu hình, không quy được nguyên nhân cho một thành phần. Trên dev, giữ nguyên seed và cấu hình khác, thay một thành phần mỗi lần, lặp seed và so paired metrics.
+
+6. Theo dõi FPR của verifier yếu, chênh lệch weak–strict, format, truncation và correctness được kiểm chứng độc lập. Reward train tăng có thể là khai thác lỗi verifier chứ không phải giải đúng.
+
+7. RLVR phù hợp bài có đáp án kiểm chứng tự động như số học; SFT dùng cặp đầu vào–đáp án mẫu đáng tin; DPO dùng các cặp câu trả lời được con người hoặc hệ thống xếp hạng ưu tiên khi khó định nghĩa reward chính xác.
